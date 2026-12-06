@@ -91,7 +91,8 @@ class MinesweeperWindow(QMainWindow):
         if self.board.is_first_click:
             self.timer.start()
 
-        opened_coords = self.board.reveal_cell(row, col)
+        use_safe_start = self.action_safe_start.isChecked()
+        opened_coords = self.board.reveal_cell(row, col, safe_start=use_safe_start)
         for r, c in opened_coords:
             cell = self.board.grid[r][c]
             self.buttons[r][c].set_open(

@@ -271,6 +271,7 @@ QPushButton#smiley_btn:pressed {
      <string>Opcje</string>
     </property>
     <addaction name="action_marks"/>
+    <addaction name="action_safe_start"/>
    </widget>
    <widget class="QMenu" name="menu_help">
     <property name="title">
@@ -318,6 +319,17 @@ QPushButton#smiley_btn:pressed {
    </property>
    <property name="text">
     <string>Znaczniki (?)</string>
+   </property>
+  </action>
+  <action name="action_safe_start">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Bezpieczny start (3x3)</string>
    </property>
   </action>
   <action name="action_rules">

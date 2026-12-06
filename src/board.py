@@ -29,11 +29,22 @@ class MinesweeperBoard:
                     neighbors.append((r, c))
         return neighbors
 
-    def _place_mines(self, safe_row: int, safe_col: int) -> None:
+    def _place_mines(self, safe_row: int, safe_col: int, safe_start: bool = True) -> None:
+        safe_zone = {(safe_row, safe_col)}
+        if safe_start:
+            safe_zone.update(self._get_neighbors(safe_row, safe_col))
+
         all_coords = [
             (r, c) for r in range(self.rows) for c in range(self.cols)
-            if (r, c) != (safe_row, safe_col)
+            if (r, c) not in safe_zone
         ]
+
+        if len(all_coords) < self.mines_count:
+            all_coords = [
+                (r, c) for r in range(self.rows) for c in range(self.cols)
+                if (r, c) != (safe_row, safe_col)
+            ]
+
         mine_coords = random.sample(all_coords, self.mines_count)
 
         for r, c in mine_coords:
@@ -63,7 +74,7 @@ class MinesweeperBoard:
 
         return cell.mark
 
-    def reveal_cell(self, row: int, col: int) -> list[tuple[int, int]]:
+    def reveal_cell(self, row: int, col: int, safe_start: bool = True) -> list[tuple[int, int]]:
         if self.game_over:
             return []
 
@@ -72,7 +83,7 @@ class MinesweeperBoard:
             return []
 
         if self.is_first_click:
-            self._place_mines(row, col)
+            self._place_mines(row, col, safe_start=safe_start)
             self.is_first_click = False
 
         if cell.is_mine:
