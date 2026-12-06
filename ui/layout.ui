@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>310</width>
+    <height>380</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Saper</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#central_widget {
+    background-color: #C0C0C0;
+}
+QMenuBar {
+    background-color: #C0C0C0;
+    color: #000000;
+    border-bottom: 1px solid #808080;
+}
+QMenuBar::item:selected {
+    background-color: #000080;
+    color: #FFFFFF;
+}
+QMenu {
+    background-color: #C0C0C0;
+    color: #000000;
+    border: 1px solid #808080;
+}
+QMenu::item:selected {
+    background-color: #000080;
+    color: #FFFFFF;
+}
+QFrame#outer_frame {
+    background-color: #C0C0C0;
+    border-top: 3px solid #FFFFFF;
+    border-left: 3px solid #FFFFFF;
+    border-right: 3px solid #808080;
+    border-bottom: 3px solid #808080;
+}
+QFrame#top_panel, QFrame#board_frame {
+    background-color: #C0C0C0;
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+    border-right: 3px solid #FFFFFF;
+    border-bottom: 3px solid #FFFFFF;
+}
+QLabel#mines_label, QLabel#timer_label {
+    background-color: #000000;
+    color: #FF0000;
+    font-family: &quot;Courier New&quot;, monospace;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+}
+QPushButton#smiley_btn {
+    background-color: #C0C0C0;
+    font-size: 20px;
+    border-top: 3px solid #FFFFFF;
+    border-left: 3px solid #FFFFFF;
+    border-right: 3px solid #808080;
+    border-bottom: 3px solid #808080;
+}
+QPushButton#smiley_btn:pressed {
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+    border-right: 3px solid #FFFFFF;
+    border-bottom: 3px solid #FFFFFF;
+}</string>
+  </property>
+  <widget class="QWidget" name="central_widget">
+   <layout class="QVBoxLayout" name="main_layout">
+    <property name="leftMargin">
+     <number>6</number>
+    </property>
+    <property name="topMargin">
+     <number>6</number>
+    </property>
+    <property name="rightMargin">
+     <number>6</number>
+    </property>
+    <property name="bottomMargin">
+     <number>6</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="outer_frame">
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QVBoxLayout" name="outer_layout">
+       <property name="spacing">
+        <number>8</number>
+       </property>
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="top_panel">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>56</height>
+          </size>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <layout class="QHBoxLayout" name="top_layout">
+          <property name="leftMargin">
+           <number>8</number>
+          </property>
+          <property name="topMargin">
+           <number>6</number>
+          </property>
+          <property name="rightMargin">
+           <number>8</number>
+          </property>
+          <property name="bottomMargin">
+           <number>6</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="mines_label">
+            <property name="minimumSize">
+             <size>
+              <width>65</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>010</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="left_spacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="smiley_btn">
+            <property name="minimumSize">
+             <size>
+              <width>38</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>38</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>🙂</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="right_spacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="timer_label">
+            <property name="minimumSize">
+             <size>
+              <width>65</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>000</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="board_frame">
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <layout class="QGridLayout" name="grid_layout">
+          <property name="leftMargin">
+           <number>2</number>
+          </property>
+          <property name="topMargin">
+           <number>2</number>
+          </property>
+          <property name="rightMargin">
+           <number>2</number>
+          </property>
+          <property name="bottomMargin">
+           <number>2</number>
+          </property>
+          <property name="spacing">
+           <number>0</number>
+          </property>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menu_bar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>310</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu_gra">
+    <property name="title">
+     <string>Gra</string>
+    </property>
+    <addaction name="action_nowa_gra"/>
+    <addaction name="separator"/>
+    <addaction name="action_poczatkujacy"/>
+    <addaction name="action_zaawansowany"/>
+    <addaction name="action_ekspert"/>
+    <addaction name="action_custom"/>
+    <addaction name="separator"/>
+    <addaction name="action_zakoncz"/>
+   </widget>
+   <widget class="QMenu" name="menu_opcje">
+    <property name="title">
+     <string>Opcje</string>
+    </property>
+    <addaction name="action_znaczniki"/>
+   </widget>
+   <widget class="QMenu" name="menu_pomoc">
+    <property name="title">
+     <string>Pomoc</string>
+    </property>
+    <addaction name="action_zasady"/>
+   </widget>
+   <addaction name="menu_gra"/>
+   <addaction name="menu_opcje"/>
+   <addaction name="menu_pomoc"/>
+  </widget>
+  <action name="action_nowa_gra">
+   <property name="text">
+    <string>Nowa gra</string>
+   </property>
+  </action>
+  <action name="action_poczatkujacy">
+   <property name="text">
+    <string>Początkujący (8x8)</string>
+   </property>
+  </action>
+  <action name="action_zaawansowany">
+   <property name="text">
+    <string>Zaawansowany (16x16)</string>
+   </property>
+  </action>
+  <action name="action_ekspert">
+   <property name="text">
+    <string>Ekspert (16x30)</string>
+   </property>
+  </action>
+  <action name="action_custom">
+   <property name="text">
+    <string>Plansza użytkownika...</string>
+   </property>
+  </action>
+  <action name="action_zakoncz">
+   <property name="text">
+    <string>Zakończ</string>
+   </property>
+  </action>
+  <action name="action_znaczniki">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Znaczniki (?)</string>
+   </property>
+  </action>
+  <action name="action_zasady">
+   <property name="text">
+    <string>Zasady gry</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
