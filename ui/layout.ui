@@ -253,51 +253,51 @@ QPushButton#smiley_btn:pressed {
      <height>22</height>
     </rect>
    </property>
-   <widget class="QMenu" name="menu_gra">
+   <widget class="QMenu" name="menu_game">
     <property name="title">
      <string>Gra</string>
     </property>
-    <addaction name="action_nowa_gra"/>
+    <addaction name="action_new_game"/>
     <addaction name="separator"/>
-    <addaction name="action_poczatkujacy"/>
-    <addaction name="action_zaawansowany"/>
-    <addaction name="action_ekspert"/>
+    <addaction name="action_beginner"/>
+    <addaction name="action_intermediate"/>
+    <addaction name="action_expert"/>
     <addaction name="action_custom"/>
     <addaction name="separator"/>
-    <addaction name="action_zakoncz"/>
+    <addaction name="action_exit"/>
    </widget>
-   <widget class="QMenu" name="menu_opcje">
+   <widget class="QMenu" name="menu_options">
     <property name="title">
      <string>Opcje</string>
     </property>
-    <addaction name="action_znaczniki"/>
+    <addaction name="action_marks"/>
    </widget>
-   <widget class="QMenu" name="menu_pomoc">
+   <widget class="QMenu" name="menu_help">
     <property name="title">
      <string>Pomoc</string>
     </property>
-    <addaction name="action_zasady"/>
+    <addaction name="action_rules"/>
    </widget>
-   <addaction name="menu_gra"/>
-   <addaction name="menu_opcje"/>
-   <addaction name="menu_pomoc"/>
+   <addaction name="menu_game"/>
+   <addaction name="menu_options"/>
+   <addaction name="menu_help"/>
   </widget>
-  <action name="action_nowa_gra">
+  <action name="action_new_game">
    <property name="text">
     <string>Nowa gra</string>
    </property>
   </action>
-  <action name="action_poczatkujacy">
+  <action name="action_beginner">
    <property name="text">
     <string>Początkujący (8x8)</string>
    </property>
   </action>
-  <action name="action_zaawansowany">
+  <action name="action_intermediate">
    <property name="text">
     <string>Zaawansowany (16x16)</string>
    </property>
   </action>
-  <action name="action_ekspert">
+  <action name="action_expert">
    <property name="text">
     <string>Ekspert (16x30)</string>
    </property>
@@ -307,12 +307,12 @@ QPushButton#smiley_btn:pressed {
     <string>Plansza użytkownika...</string>
    </property>
   </action>
-  <action name="action_zakoncz">
+  <action name="action_exit">
    <property name="text">
     <string>Zakończ</string>
    </property>
   </action>
-  <action name="action_znaczniki">
+  <action name="action_marks">
    <property name="checkable">
     <bool>true</bool>
    </property>
@@ -320,7 +320,7 @@ QPushButton#smiley_btn:pressed {
     <string>Znaczniki (?)</string>
    </property>
   </action>
-  <action name="action_zasady">
+  <action name="action_rules">
    <property name="text">
     <string>Zasady gry</string>
    </property>

@@ -95,3 +95,4 @@ class CustomBoardDialog(QDialog):
         max_mines = (r * c) // 3
         m = min(self.mines_spin.value(), max_mines)
         return r, c, m
+    
